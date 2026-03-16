@@ -44,6 +44,7 @@ class ProfileCRUD:
             return result.scalars().first()
         except Exception as e:
             logger.error(f"Error getting profile: {e}")
+            return None
 
     async def get_by_username(self, username: str) -> Profile | None:
 

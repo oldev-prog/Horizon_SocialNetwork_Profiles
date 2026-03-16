@@ -5,7 +5,6 @@ from app.data.models.profile import ProfilePrivacy
 
 
 class ProfileBase(BaseModel):
-    model_config = ConfigDict(extra="forbid")
 
     username: str | None = Field(default=None, min_length=3, max_length=32)
     first_name: str | None = None
@@ -16,7 +15,12 @@ class ProfileBase(BaseModel):
     status: str | None = None
     bio: str | None = Field(default=None, min_length=1, max_length=500)
     avatar_url: str | None = None
+    cover_photo_url: str | None = None
     privacy: ProfilePrivacy | None = None
+
+    model_config = {
+        "from_attributes": True
+    }
 
 
 class ProfileCreate(ProfileBase):
